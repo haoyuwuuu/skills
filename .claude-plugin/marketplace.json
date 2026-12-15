@@ -1,0 +1,17 @@
+{
+  "name": "skills",
+  "owner": {
+    "name": "haoyuwuuu"
+  },
+  "metadata": {
+    "description": "Personal Agent Skills, usable from Claude, Codex and Gemini CLI."
+  },
+  "plugins": [
+    {
+      "name": "haoyuwuuu",
+      "source": "./",
+      "description": "All skills in this repo's skills/ folder, including ones added later.",
+      "category": "productivity"
+    }
+  ]
+}

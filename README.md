@@ -1,0 +1,70 @@
+# Skills
+
+Personal [Agent Skills](https://agentskills.io) for Claude, Codex and Gemini CLI, kept in one place.
+
+A skill is a folder of instructions that teaches the model one of my workflows. The model sees only a skill's short description until a request needs it, then loads the full instructions, so I set up a workflow once instead of re-explaining it in every chat. Every skill here follows the open Agent Skills format, so the same folder works in all three tools: `scripts/install.sh` links the skills into each one, and Claude Code can also install them from GitHub as a plugin. The current skills are listed [at the end](#skills).
+
+## Layout
+
+```text
+skills/<name>/SKILL.md            one folder per skill
+template/SKILL.md                 starting point for a new skill
+scripts/validate.py               checks the skills (CI runs it on every push)
+scripts/install.sh                links skills for Claude Code, Codex and Gemini CLI
+.claude-plugin/marketplace.json   Claude Code plugin marketplace
+AGENTS.md                         rules for skills; CLAUDE.md and GEMINI.md import it
+```
+
+## Install
+
+Run the commands from a clone of this repo:
+
+```sh
+git clone https://github.com/haoyuwuuu/skills.git
+cd skills
+```
+
+### Claude Code
+
+```sh
+scripts/install.sh claude
+```
+
+This links each skill into `~/.claude/skills`, so an edit to a skill takes effect at once. Start a new session, then type `/skill-name ...` or simply ask; Claude loads a skill when the request matches its description.
+
+On a machine without a clone, install the repo as a plugin instead. Run these inside Claude Code:
+
+```text
+/plugin marketplace add haoyuwuuu/skills
+/plugin install haoyuwuuu@skills
+```
+
+As a plugin, a skill is invoked as `/haoyuwuuu:skill-name`. To update, run `/plugin marketplace update skills`, or turn on auto-update for this marketplace under `/plugin` → Marketplaces. Use one method per machine; with both, every skill appears twice.
+
+### Codex
+
+```sh
+scripts/install.sh codex
+```
+
+This links each skill into `~/.agents/skills`; Codex notices new skills without a restart. Type `$skill-name ...`, or run `/skills` to pick one. Codex 0.176 and later shows the model only skill names, not descriptions. To let descriptions decide when a skill is used, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`.
+
+### Gemini CLI
+
+```sh
+scripts/install.sh gemini
+```
+
+Gemini CLI reads skills from the same `~/.agents/skills` folder. In a session that is already open, run `/skills reload`. Gemini asks for your consent before it activates a skill.
+
+`scripts/install.sh` with no arguments sets up all three. Add `--dry-run` to see what it would change, or `--uninstall` to remove its links.
+
+## Add a skill
+
+```sh
+cp -r template skills/my-skill    # set "name: my-skill", then write the skill
+python3 scripts/validate.py       # must report no errors
+scripts/install.sh                # link the new folder
+```
+
+The rules a skill must follow are in [AGENTS.md](AGENTS.md). Claude Code, Codex and Gemini CLI all read that file when they work in this repo, so you can also ask one of them to write the skill.

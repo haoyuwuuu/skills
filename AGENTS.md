@@ -1,0 +1,33 @@
+# AGENTS.md
+
+This repo holds personal Agent Skills used from Claude (Claude Code, the Claude app, the API), Codex and Gemini CLI. Each skill is one folder in `skills/`. The rules below come from Anthropic's [guide to building skills](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) and the [Agent Skills spec](https://agentskills.io/specification); `scripts/validate.py` enforces the ones a script can check.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `skills/<name>/SKILL.md` | One skill per folder. Optional subfolders: `references/` (docs read on demand), `scripts/` (code the skill runs), `assets/` (templates and files used in output). |
+| `template/SKILL.md` | Starting point for a new skill. |
+| `scripts/validate.py` | Checks every skill and the marketplace file. CI runs it on every push. |
+| `scripts/install.sh` | Links skills into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex, Gemini CLI). |
+| `.claude-plugin/marketplace.json` | Makes the repo a Claude Code plugin marketplace. Its one plugin, `haoyuwuuu`, is everything in `skills/`. |
+
+## Rules for every skill
+
+- The folder name and the `name` field are the same kebab-case string: lowercase letters, digits and single hyphens, at most 64 characters, without "claude" or "anthropic".
+- The file is named exactly `SKILL.md`. Don't put a `README.md` in a skill folder.
+- Frontmatter keys: only `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. The Claude app and API reject any other key, so Claude Code–only keys such as `argument-hint` don't belong here.
+- Keep each value on one line. Wrap it in double quotes if it contains `: ` or ` #` or starts with a YAML symbol. The Claude app, Codex and Gemini parse YAML strictly and drop a skill whose frontmatter fails.
+- `description` is all Claude sees when deciding whether to load the skill. Say what the skill does, then when to use it ("Use when ..."), in words a user would actually type, and name the file types it handles. If it loads when it shouldn't, add "Do not use for ...". At most 1,024 characters, and no `<` or `>`.
+- Keep `SKILL.md` under 500 lines; the guide's hard ceiling is 5,000 words. Move long material to `references/`, link it by relative path, and say when to read it.
+- Write specific steps and checks ("run X; if it fails, do Y") with the critical rules first. Vague guidance such as "validate properly" gets skipped.
+- Claude may load several skills at once, so don't assume this one is the only one.
+
+## Adding or changing a skill
+
+1. Copy `template/` to `skills/<name>/` (or draft the skill with the skill-creator skill), then fill it in.
+2. Run `python3 scripts/validate.py`. It must report no errors.
+3. Check triggering with requests that should load the skill (obvious and paraphrased) and unrelated ones that shouldn't.
+4. After adding or renaming a skill, run `scripts/install.sh` again, because the links are per skill. The plugin picks up new folders in `skills/` by itself.
+
+Leave `version` out of `marketplace.json`. Without it, every commit counts as a new plugin version, so updates need no manual bump.
