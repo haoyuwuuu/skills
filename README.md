@@ -2,7 +2,7 @@
 
 Personal [Agent Skills](https://agentskills.io) for Claude, Codex and Gemini CLI, kept in one place.
 
-A skill is a folder of instructions that teaches the model one of my workflows. The model sees only a skill's short description until a request needs it, then loads the full instructions, so I set up a workflow once instead of re-explaining it in every chat. Every skill here follows the open Agent Skills format, so the same folder works in all three tools: `scripts/install.sh` links the skills into each one, and Claude Code can also install them from GitHub as a plugin. The current skills are listed [at the end](#skills).
+A skill is a folder of instructions that teaches the model one of my workflows. The model sees only a skill's short description until a request needs it, then loads the full instructions, so I set up a workflow once instead of re-explaining it in every chat. Every skill here follows the open Agent Skills format, so the same folder works in all three tools: `scripts/install.sh` links the skills into each one, and Claude Code can also install them from GitHub as a plugin. The current skills are listed [at the end](#current-skills).
 
 ## Layout
 
@@ -63,8 +63,26 @@ Gemini CLI reads skills from the same `~/.agents/skills` folder. In a session th
 
 ```sh
 cp -r template skills/my-skill    # set "name: my-skill", then write the skill
+```
+
+After writing the skill, polish it with the skill-creator skill. In Claude Code:
+
+```text
+/anthropic-skills:skill-creator skills/my-skill/SKILL.md check this skill and polish it
+```
+
+Then check and link it:
+
+```sh
 python3 scripts/validate.py       # must report no errors
 scripts/install.sh                # link the new folder
 ```
 
+Add skills one at a time, and add each one's row to [Current skills](#current-skills) in the same commit.
+
 The rules a skill must follow are in [AGENTS.md](AGENTS.md). Claude Code, Codex and Gemini CLI all read that file when they work in this repo, so you can also ask one of them to write the skill.
+
+## Current skills
+
+| Skill | What it does |
+|---|---|

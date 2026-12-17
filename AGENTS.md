@@ -26,8 +26,10 @@ This repo holds personal Agent Skills used from Claude (Claude Code, the Claude 
 ## Adding or changing a skill
 
 1. Copy `template/` to `skills/<name>/` (or draft the skill with the skill-creator skill), then fill it in.
-2. Run `python3 scripts/validate.py`. It must report no errors.
-3. Check triggering with requests that should load the skill (obvious and paraphrased) and unrelated ones that shouldn't.
-4. After adding or renaming a skill, run `scripts/install.sh` again, because the links are per skill. The plugin picks up new folders in `skills/` by itself.
+2. After writing the skill, polish it with the skill-creator skill: in Claude Code, run `/anthropic-skills:skill-creator skills/<name>/SKILL.md check this skill and polish it`, and apply the fixes you agree with.
+3. Run `python3 scripts/validate.py`. It must report no errors.
+4. Check triggering with requests that should load the skill (obvious and paraphrased) and unrelated ones that shouldn't.
+5. Update `README.md` in the same change. Skills are added one at a time, so adding a skill adds exactly one row, for that skill, to the "Current skills" table at the end: a link to its `SKILL.md`, what it does, and how to call it. Don't add rows for other skills that aren't committed yet. When a change alters what a skill does or how it is called, update its row; when a skill is renamed or removed, rename or remove its row.
+6. After adding or renaming a skill, run `scripts/install.sh` again, because the links are per skill. The plugin picks up new folders in `skills/` by itself.
 
 Leave `version` out of `marketplace.json`. Without it, every commit counts as a new plugin version, so updates need no manual bump.
