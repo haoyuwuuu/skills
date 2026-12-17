@@ -1,35 +1,53 @@
 ---
 name: skill-name
-description: What the skill does, in one sentence. Use when the user asks to "a phrase they would type" or "another phrase", or gives the kinds of files it handles. Do not use for a nearby task it should leave alone.
+description: What the skill does or makes, and from what input (name the file types it handles). Use when asked to "a phrase I would type" or "another phrase I would type". Do not use for a nearby task it should leave alone.
 ---
 
-# Your Skill Name
+# Do the task, written as an instruction
 
-One or two sentences: what this skill produces, for whom, and what "done" looks like.
+One or two sentences: what this skill produces, from what input, and where the result goes (a file, the chat, a change to a repo).
 
-## Instructions
+## Arguments
+```text
+/skill-name <required> [optional]
+```
 
-### Step 1: First major step
-What to do, specifically. Name the exact input, check or command, and what success looks like.
+For example: `/skill-name` followed by real values, as I would type it.
+- `required`, first: what it is and the forms it can take. Left out: ask for it and do nothing else.
+- `optional`, next: what it sets. Left out: what the skill does instead.
+- The same can come in plain words, e.g. "a request I would type".
 
-### Step 2: Next step
-Steps that depend on an earlier one say so. Put any check that must pass before moving on here.
+Don't ask questions first: make sensible choices and report them at the end. Ask only when a required input is missing.
 
 ## Rules
-- The few things that must always hold, most important first.
-- Before finishing, check the result against these rules.
+What must always hold, most important first. Give the reason where it isn't obvious.
+- Where facts may come from, and how to mark anything unchecked, e.g. with [check].
+- What the skill must never do, or never include in the result.
 
-## Examples
+## Defaults
+What holds unless I say otherwise, one line per aspect I may want to change.
+- Aspect (`argument`): the default, and why if it isn't obvious. Leave out the brackets if no argument changes it.
 
-### Example 1: a common request
-User says: "..."
-Actions:
-1. ...
-2. ...
-Result: ...
+## Kinds
+Only for a skill with variants; name the section after them. The kind changes only what is in this table; everything else applies to every kind.
 
-## Troubleshooting
+| | `first-kind` | `second-kind` |
+|---|---|---|
+| Use it when | What in the request or the input points to this kind | The same for the other kind |
+| An aspect that differs | How this kind does it | How the other kind does it |
 
-### A likely failure
-Cause: why it happens.
-Solution: what to do instead.
+## Step 1: Get the input
+What the input is and how to get all of it. What to do when a part is missing or can't be read: say so in the hand-over instead of guessing what it holds.
+
+## Step 2: Make the result
+What to do, in order, with the exact commands where there are any. Say how to tell that it worked and what to do when it didn't. If the form of the result matters, show it filled in.
+
+## Step 3: Fit it to where it goes
+Only if that place has its own pitfalls. One bullet per pitfall: what goes wrong, why, and what to do instead.
+
+## Step 4: Check and hand over
+1. Read the result as the person who will use it, and fix what would stop them. Then check each of these, and fix what fails:
+   - One line per rule above that can be checked by looking at the result.
+2. If there is a real check (a build, tests, a validator), name its command, run it, and fix what it reports until it passes. If it can't run, say why in the hand-over.
+3. Put the result where it goes. Ask before replacing a file I didn't ask the skill to change.
+4. Tell me where the result is, what is still unchecked and which choices you made.

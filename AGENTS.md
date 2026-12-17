@@ -7,7 +7,7 @@ This repo holds personal Agent Skills used from Claude (Claude Code, the Claude 
 | Path | Purpose |
 |---|---|
 | `skills/<name>/SKILL.md` | One skill per folder. Optional subfolders: `references/` (docs read on demand), `scripts/` (code the skill runs), `assets/` (templates and files used in output). |
-| `template/SKILL.md` | Starting point for a new skill. |
+| `template/SKILL.md` | Starting point for a new skill, with the sections below. |
 | `scripts/validate.py` | Checks every skill and the marketplace file. CI runs it on every push. |
 | `scripts/install.sh` | Links skills into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex, Gemini CLI). |
 | `.claude-plugin/marketplace.json` | Makes the repo a Claude Code plugin marketplace. Its one plugin, `haoyuwuuu`, is everything in `skills/`. |
@@ -22,8 +22,22 @@ This repo holds personal Agent Skills used from Claude (Claude Code, the Claude 
 - Keep `SKILL.md` under 500 lines; the guide's hard ceiling is 5,000 words. Move long material to `references/`, link it by relative path, and say when to read it.
 - Write specific steps and checks ("run X; if it fails, do Y") with the critical rules first. Vague guidance such as "validate properly" gets skipped.
 - A skill that writes a piece for readers from outside sources (papers, docs, web pages), such as a blog post or a report, must link each source where the piece uses it, and list the papers, blog posts and tech reports it cites at the end under a References heading, so a reader can check every one. References holds only those, never code (repositories, source files, commits) or docs, which stay as inline links; it is one plain list, each source once, without subheadings.
-- A skill that sets a piece's length in words must say that tables and the References section don't count toward it.
+- A skill that limits a piece's length in words sets the limit itself and must say that code blocks, tables and the References section don't count toward it. The limit is not a target: a piece may go over it when the material needs it, and is never padded to reach it.
 - Claude may load several skills at once, so don't assume this one is the only one.
+
+## Sections of a SKILL.md
+
+Every skill has the same sections in the same order, whether it writes a file, answers in the chat or changes a repo. Start from `template/SKILL.md`, and leave out a section that has nothing to say. The task decides what goes inside each one: take the order from an existing skill, not its arguments, kinds or steps.
+
+1. **Title and purpose:** what the skill does, as an instruction, then what it produces, from what input, and where the result goes.
+2. **Arguments:** how to call it. Show the form in a `text` block and one full example, then say for each argument what it sets and what happens when it is left out. Add only the arguments the task needs. The skill doesn't ask questions first: it makes sensible choices, reports them at the end, and asks only when a required input is missing.
+3. **Rules:** what must always hold, most important first: where facts may come from, what the skill must never do or include, and how it marks anything unchecked (e.g. `[check]`).
+4. **Defaults:** what holds unless I say otherwise, one line per aspect I may want to change, with the argument that changes it if there is one.
+5. **Kinds:** only for a skill with variants. A table of what differs, with a column per kind, and how to pick a kind when I don't name one. Everything outside the table applies to every kind.
+6. **Steps:** the work in order, one `## Step N: ...` section each, named for what it does. Most tasks come down to getting all of the input, making the result, and fitting it to the place it goes; split, merge or drop these as the task needs. Say how to tell that a step worked and what to do when it didn't. Where the form of the result matters, show it filled in.
+7. **Last step, check and hand over:** check the result against the rules, read it as the person who will use it, and run the real check (a build, tests, a validator) if there is one. Fix what fails, and say so if a check couldn't run. Ask before replacing a file I didn't ask the skill to change. Then tell me where the result is, what is still unchecked and which choices the skill made.
+
+Write a skill in my voice: "I" and "my" are me, the user, and "you" is the model. Give the reason for a rule where it isn't obvious, so the model can also apply it to a case the rule doesn't name, and give an example wherever a reader could go wrong.
 
 ## Adding or changing a skill
 
