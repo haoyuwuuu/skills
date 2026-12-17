@@ -32,9 +32,10 @@ Don't ask questions first: make sensible choices and list them when you hand the
 
 ## Defaults (the key in brackets overrides it)
 - Readers: always programmers, grad students and PL researchers, all reading the same post. Give each idea first as intuition on a small concrete example that a programmer with no PL background can follow, then, where it has one, in the precise form a PL researcher would check (the rule, definition or theorem statement, the exact measurement setup), and show a grad student where it comes from, with a link to the source. Use standard PL terms and notation rather than inventing your own.
-- Length (`length=`): as the kind's row below says; shorter if the thread is small, never padded. Tables and the References section don't count toward the length.
-- Language: always English.
-- Voice: always "we", the author and the reader working through it together ("which is where we started"); plain and direct, no hype, no throat-clearing intro.
+- Length (`length=`): at most what the kind's row below says. Go over it when the material needs it, and say so in the hand-over; stay shorter if the thread is small, never padded. Code blocks, tables and the References section don't count toward the length.
+- Language: always English, including the title, tags, headings and captions, even when this session or its sources are in another language.
+- Wording: always clean and clear, so every reader can follow each sentence on the first read. No slang, idioms or chat shorthand ("footgun", "under the hood", "TL;DR"), and no rare or literary words. Standard technical terms stay, because readers search for them; define each at first use.
+- Voice: always "we", the author and the reader working through it together ("which is where we started"); direct, with no hype and no intro that delays the point.
 
 ## Research or tech
 The kind changes only these parts of the post; everything else in this skill applies to both.
@@ -48,7 +49,7 @@ The kind changes only these parts of the post; everything else in this skill app
 | Earlier work | What is new, and what builds on which earlier work | What changed between versions, and what is specific to this setup |
 | Abstract opens with | The usual method or belief, or an open problem | A question the system answers, or a situation the reader knows |
 | Closing section | How good the result is: what is guaranteed, the limits, what is open ("How good is the result?") | What to remember or do, and where it breaks down ("Takeaways", "What I get back") |
-| Length | About 1,500-2,500 words | About 1,000-2,000 words |
+| Length | At most 4,000 words, more if needed | At most 2,500 words, more if needed |
 
 ## Step 1: Gather the material
 - The material is everything in this session: the chat, the code, diffs, commands and their output, errors and measurements, and the files, figures and links I provide. Go through it for what I wanted, what was built or changed, what failed and what worked, and the sources used. In Claude Code, the project's files and git history count too.
@@ -99,7 +100,8 @@ Then the post, shaped like my existing ones, in this order, with the parts the k
    - The post opens with a two- or three-sentence abstract and has no `#` heading.
    - The post ends with `## References`, which lists every paper, blog post and tech report linked in the text and nothing else, no code; or it has no References because it cites none.
    - Prose lines are 80 characters or fewer.
-   - The post is in English and says "we", not "I".
+   - The whole post is in English and says "we", not "I".
+   - No slang, idiom or obscure word is left outside quotes and code; replace each with a common word that means the same. Split any sentence that needs a second read.
    - The post is at `<folder>/<title>/<title>.md`, and every figure it embeds is a file in that same folder.
    - Every `{{` and `{%` is inside `{% raw %}`; math uses `$$`, never a single `$`.
    - No secret or private detail is left.
