@@ -21,6 +21,8 @@ This repo holds personal Agent Skills used from Claude (Claude Code, the Claude 
 - `description` is all Claude sees when deciding whether to load the skill. Say what the skill does, then when to use it ("Use when ..."), in words a user would actually type, and name the file types it handles. If it loads when it shouldn't, add "Do not use for ...". At most 1,024 characters, and no `<` or `>`.
 - Keep `SKILL.md` under 500 lines; the guide's hard ceiling is 5,000 words. Move long material to `references/`, link it by relative path, and say when to read it.
 - Write specific steps and checks ("run X; if it fails, do Y") with the critical rules first. Vague guidance such as "validate properly" gets skipped.
+- A skill that writes a piece for readers from outside sources (papers, docs, web pages), such as a blog post or a report, must link each source where the piece uses it, and list the papers, blog posts and tech reports it cites at the end under a References heading, so a reader can check every one. References holds only those, never code (repositories, source files, commits) or docs, which stay as inline links; it is one plain list, each source once, without subheadings.
+- A skill that sets a piece's length in words must say that tables and the References section don't count toward it.
 - Claude may load several skills at once, so don't assume this one is the only one.
 
 ## Adding or changing a skill

@@ -1,6 +1,6 @@
 ---
 name: write-blog
-description: Write a research or tech blog post in Markdown (.md) for a Jekyll site from this chat or coding session (what we discussed, built, fixed or measured, and the files, figures and links shared), for programmers, grad students and PL researchers, with a title, date and tags header, facts checked against the session and sources linked, saved in a given folder or the working folder. Use when asked to write or draft a blog post, a research blog or a tech blog, blog about this, or turn this chat, session or work into a post. Do not use for social media posts, papers, READMEs or docs, or for editing a post that already exists.
+description: Write a research or tech blog post in Markdown (.md) for a Jekyll site from this chat or coding session (what we discussed, built, fixed or measured, and the files, figures and links shared), for programmers, grad students and PL researchers, with a title, date and tags header, facts checked against the session, and sources linked in the text, with the papers, blog posts and tech reports also listed under References, saved in a given folder or the working folder. Use when asked to write or draft a blog post, a research blog or a tech blog, blog about this, or turn this chat, session or work into a post. Do not use for social media posts, papers, READMEs or docs, or for editing a post that already exists.
 ---
 
 # Write a blog post from this session
@@ -32,7 +32,7 @@ Don't ask questions first: make sensible choices and list them when you hand the
 
 ## Defaults (the key in brackets overrides it)
 - Readers: always programmers, grad students and PL researchers, all reading the same post. Give each idea first as intuition on a small concrete example that a programmer with no PL background can follow, then, where it has one, in the precise form a PL researcher would check (the rule, definition or theorem statement, the exact measurement setup), and show a grad student where it comes from, with a link to the source. Use standard PL terms and notation rather than inventing your own.
-- Length (`length=`): as the kind's row below says; shorter if the thread is small, never padded.
+- Length (`length=`): as the kind's row below says; shorter if the thread is small, never padded. Tables and the References section don't count toward the length.
 - Language: always English.
 - Voice: always "we", the author and the reader working through it together ("which is where we started"); plain and direct, no hype, no throat-clearing intro.
 
@@ -77,8 +77,12 @@ Then the post, shaped like my existing ones, in this order, with the parts the k
 2. **Opening section:** the first `##` section starts from something concrete the reader can try or picture. In a research post that is the problem on a small example ("Why the textbook method is awkward"); in a tech post, the naive way to do it ("The naive answer") or the setup itself ("The format"). Name the earlier work, docs or tool it starts from.
 3. **Body:** one idea per `##` section, built up step by step, with `###` for the parts of a long section. Headings are short, in sentence case, and name their content ("Sealing blocks", "Why wrappers hurt"). Prefer a small code snippet, rule or diagram to abstract prose. Define each term at first use and put it in bold where it is defined (**sealing**); use italics for emphasis. Where the session ran code, include a worked example with its real output, introduced by what produced it ("Running the code above on this program prints:").
 4. **Closing section:** under a heading that names its content or "Takeaways", never "Conclusion". It holds what the kind's row says, plus anything the session didn't settle or test.
+5. **References:** the last section, `## References`, lists every paper, blog post and tech report the post cites, once each, in the order the post first cites them, as a bulleted list. If the post cites none, leave the section out.
+   - A paper: its authors, title, venue and year, with the title linked to the DOI, e.g. `- Ron Cytron, Jeanne Ferrante, Barry K. Rosen, Mark N. Wegman and F. Kenneth Zadeck. [Efficiently computing static single assignment form and the control dependence graph](https://doi.org/10.1145/115372.115320). TOPLAS, 1991.`
+   - A blog post or tech report: its authors, title, where it appeared (the blog, or the institution and report number) and year, with the title linked.
+   - Nothing else: never code (repositories, source files, commits), and no docs, issues or release notes; those stay as inline links. No source the text doesn't cite, and no link that isn't a source, such as a figure.
 
-- **Citations are inline; there is no References section.** Link a source where it is first named: a paper as its authors with venue and year, e.g. `[Cytron et al.](https://doi.org/10.1145/115372.115320) (TOPLAS 1991)`; docs, a source file or an issue by its name, e.g. `[its SSA builder](https://github.com/...)`. Add the page for anything quoted or taken from a specific page.
+- **Citations go inline and in References.** Link a source where it is first named: a paper as its authors with venue and year, e.g. `[Cytron et al.](https://doi.org/10.1145/115372.115320) (TOPLAS 1991)`; docs, a source file or an issue by its name, e.g. `[its SSA builder](https://github.com/...)`. Add the page for anything quoted or taken from a specific page. Every paper, blog post or tech report linked in the text also gets its entry under References; code, docs and issues are linked only inline.
 - **Line length:** wrap prose at 80 characters or fewer, as my posts are; a line holding a long link may run over. Code blocks keep their own lines.
 
 ## Step 3: Make it build on Jekyll
@@ -92,7 +96,8 @@ Then the post, shaped like my existing ones, in this order, with the parts the k
 1. Each post gets its own folder: save it as `<folder>/<title>/<title>.md`, where `<folder>` is the `folder` argument (or else the current working folder) and `<title>` is exactly the title as it reads. Its figures go in the same `<title>/` folder. In both names, leave out only characters some systems can't put in a filename: `/ \ : * ? " < > |`. Create the folders that don't exist. If the post file is already there, ask before replacing it. In the Claude app, give me the post and its figures as files.
 2. Reread it once as a programmer and once as a PL researcher: add what the first can't follow, fix what the second would find imprecise, and cut whatever doesn't serve the main point. Then check each of these, and fix what fails:
    - The header is on line 1 with only `title`, `date` and `tags`; any `"` inside the title is written `\"`; the tags are in square brackets.
-   - The post opens with a two- or three-sentence abstract, and has no `#` heading and no References section.
+   - The post opens with a two- or three-sentence abstract and has no `#` heading.
+   - The post ends with `## References`, which lists every paper, blog post and tech report linked in the text and nothing else, no code; or it has no References because it cites none.
    - Prose lines are 80 characters or fewer.
    - The post is in English and says "we", not "I".
    - The post is at `<folder>/<title>/<title>.md`, and every figure it embeds is a file in that same folder.
