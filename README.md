@@ -86,3 +86,4 @@ The rules a skill must follow are in [AGENTS.md](AGENTS.md). Claude Code, Codex 
 
 | Skill | What it does |
 |---|---|
+| [`write-blog`](skills/write-blog/SKILL.md) | Turns a chat or coding session into a research or tech post. Usage: `/write-blog tech ./_blogs focus="the cache bug"`. |
