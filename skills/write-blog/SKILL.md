@@ -17,7 +17,7 @@ For example: `/write-blog tech ~/site/_blogs focus="the JDK 23 change" length=12
 - `folder`, next: where to save the post, created if it doesn't exist. Left out: the current working folder. A link is never a save folder.
 - `key=value`, after those: each overrides one default. Quote a value that has spaces. The keys:
   - `focus=`: the thread or angle to write about, e.g. `focus="the cache bug"`.
-  - `length=`: the target length in words, e.g. `length=800`.
+  - `length=`: the length limit in words, in place of the kind's limit, e.g. `length=800`.
 
   Any other key sets the aspect it names; say in the hand-over how you read it.
 - The same can come in plain words, e.g. "write a tech blog about the cache bug and save it in ~/site/_blogs".
@@ -48,8 +48,8 @@ The kind changes only these parts of the post; everything else in this skill app
 | Sources | Papers, cited by authors, venue and year, linked to the DOI | Docs, source files, issues and release notes, linked to the version or commit where possible |
 | Earlier work | What is new, and what builds on which earlier work | What changed between versions, and what is specific to this setup |
 | Abstract opens with | The usual method or belief, or an open problem | A question the system answers, or a situation the reader knows |
-| Closing section | How good the result is: what is guaranteed, the limits, what is open ("How good is the result?") | What to remember or do, and where it breaks down ("Takeaways", "What I get back") |
-| Length | At most 4,000 words, more if needed | At most 2,500 words, more if needed |
+| Closing section | How good the result is: what is guaranteed, the limits, what is open | What to remember or do, and where it breaks down |
+| Length | At most 4,000 words, more if needed | At most 2,000 words, more if needed |
 
 ## Step 1: Gather the material
 - The material is everything in this session: the chat, the code, diffs, commands and their output, errors and measurements, and the files, figures and links I provide. Go through it for what I wanted, what was built or changed, what failed and what worked, and the sources used. In Claude Code, the project's files and git history count too.
@@ -77,14 +77,14 @@ Then the post, shaped like my existing ones, in this order, with the parts the k
 1. **Abstract:** one plain paragraph of two or three sentences right after the header: no heading, no italics around it, no links or math. First set up what the post is about, as the kind's row says; then say what the post shows, explains or describes. My blog list shows this paragraph as the post's excerpt, so it must stand alone. The theme already shows the title as the page heading, so don't repeat it as a `#` heading.
 2. **Opening section:** the first `##` section starts from something concrete the reader can try or picture. In a research post that is the problem on a small example ("Why the textbook method is awkward"); in a tech post, the naive way to do it ("The naive answer") or the setup itself ("The format"). Name the earlier work, docs or tool it starts from.
 3. **Body:** one idea per `##` section, built up step by step, with `###` for the parts of a long section. Headings are short, in sentence case, and name their content ("Sealing blocks", "Why wrappers hurt"). Prefer a small code snippet, rule or diagram to abstract prose. Define each term at first use and put it in bold where it is defined (**sealing**); use italics for emphasis. Where the session ran code, include a worked example with its real output, introduced by what produced it ("Running the code above on this program prints:").
-4. **Closing section:** under a heading that names its content or "Takeaways", never "Conclusion". It holds what the kind's row says, plus anything the session didn't settle or test.
+4. **Closing section:** the last section before References, headed `## Result` or `## Conclusion` and nothing else. Use "Result" when the post ends on an outcome the work reached (a measurement, a proof, a fix that works), and "Conclusion" when it ends on what to take away. It holds what the kind's row says, plus anything the session didn't settle or test.
 5. **References:** the last section, `## References`, lists every paper, blog post and tech report the post cites, once each, in the order the post first cites them, as a bulleted list. If the post cites none, leave the section out.
    - A paper: its authors, title, venue and year, with the title linked to the DOI, e.g. `- Ron Cytron, Jeanne Ferrante, Barry K. Rosen, Mark N. Wegman and F. Kenneth Zadeck. [Efficiently computing static single assignment form and the control dependence graph](https://doi.org/10.1145/115372.115320). TOPLAS, 1991.`
    - A blog post or tech report: its authors, title, where it appeared (the blog, or the institution and report number) and year, with the title linked.
    - Nothing else: never code (repositories, source files, commits), and no docs, issues or release notes; those stay as inline links. No source the text doesn't cite, and no link that isn't a source, such as a figure.
 
 - **Citations go inline and in References.** Link a source where it is first named: a paper as its authors with venue and year, e.g. `[Cytron et al.](https://doi.org/10.1145/115372.115320) (TOPLAS 1991)`; docs, a source file or an issue by its name, e.g. `[its SSA builder](https://github.com/...)`. Add the page for anything quoted or taken from a specific page. Every paper, blog post or tech report linked in the text also gets its entry under References; code, docs and issues are linked only inline.
-- **Line length:** wrap prose at 80 characters or fewer, as my posts are; a line holding a long link may run over. Code blocks keep their own lines.
+- **Line breaks:** don't wrap prose. Write each paragraph on one line, however long, with a blank line between paragraphs; the same for each list item and table row. Do this even if my earlier posts are wrapped. Code blocks keep their own lines.
 
 ## Step 3: Make it build on Jekyll
 - Code goes in fenced blocks tagged with its language (`python`, `c`, `typescript`); program output and pseudo-IR that no language fits go in an untagged block. Take it from the session and cut it to the lines that matter. Cutting lines and renaming are fine; after any other change, run it again or mark it [check].
@@ -98,8 +98,9 @@ Then the post, shaped like my existing ones, in this order, with the parts the k
 2. Reread it once as a programmer and once as a PL researcher: add what the first can't follow, fix what the second would find imprecise, and cut whatever doesn't serve the main point. Then check each of these, and fix what fails:
    - The header is on line 1 with only `title`, `date` and `tags`; any `"` inside the title is written `\"`; the tags are in square brackets.
    - The post opens with a two- or three-sentence abstract and has no `#` heading.
+   - The closing section, just before References, is headed `## Result` or `## Conclusion`.
    - The post ends with `## References`, which lists every paper, blog post and tech report linked in the text and nothing else, no code; or it has no References because it cites none.
-   - Prose lines are 80 characters or fewer.
+   - Each paragraph and list item is on one line, not wrapped.
    - The whole post is in English and says "we", not "I".
    - No slang, idiom or obscure word is left outside quotes and code; replace each with a common word that means the same. Split any sentence that needs a second read.
    - The post is at `<folder>/<title>/<title>.md`, and every figure it embeds is a file in that same folder.
