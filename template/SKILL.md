@@ -5,31 +5,35 @@ description: What the skill does or makes, and from what input (name the file ty
 
 # Do the task, written as an instruction
 
-One or two sentences: what this skill produces, from what input, and where the result goes (a file, the chat, a change to a repo).
+One or two sentences: what this skill produces, from what input, and where the result goes (a file, the chat, a change to a repo). Then name a nearby task that the skill leaves alone, if one could be taken for it.
 
 ## Arguments
 ```text
-/skill-name <required> [optional]
+/skill-name <required> [optional] [key=value ...]
 ```
 
-For example: `/skill-name` followed by real values, as I would type it.
+For example: `/skill-name` followed by real values, as I would type it. Then say which arguments are required.
 - `required`, first: what it is and the forms it can take. Left out: ask for it and do nothing else.
 - `optional`, next: what it sets. Left out: what the skill does instead.
+- `key=value`, after those: each overrides one default. Quote a value that has spaces. Give one sub-bullet per key, with an example. Leave this bullet out if no default needs a key.
 - The same can come in plain words, e.g. "a request I would type".
 
-Don't ask questions first: make sensible choices and report them at the end. Ask only when a required input is missing.
+Before you start, ask only for a required input that is missing. Then do nothing else until I answer. For everything else, don't ask: make sensible choices and list them when you hand the result over.
 
 ## Rules
-What must always hold, most important first. Give the reason where it isn't obvious.
-- Where facts may come from, and how to mark anything unchecked, e.g. with [check].
-- What the skill must never do, or never include in the result.
+These hold for every result, whatever the kind or the request. Read `references/rules.md` before Step 1: it gives each rule in full. In short:
+- **The rule's name.** The rule in one or two short sentences. Put the most important rule first.
+- **Where facts come from.** Which sources count. Where a fact is missing, write [check] in its place or leave the claim out.
+- **What never happens.** What the skill must never do, or never put in the result.
+
+Where a rule conflicts with a smooth, complete result, follow the rule.
 
 ## Defaults
-What holds unless I say otherwise, one line per aspect I may want to change.
-- Aspect (`argument`): the default, and why if it isn't obvious. Leave out the brackets if no argument changes it.
+These hold unless I say otherwise, in an argument or in plain words. Give one line per aspect I may want to change.
+- Aspect (`key=`): the default, and why if it isn't obvious. The brackets name the argument that changes it. Leave them out if none does.
 
 ## Kinds
-Only for a skill with variants; name the section after them. The kind changes only what is in this table; everything else applies to every kind.
+Only for a skill with variants; name the section after them. Say whether I name the kind or you pick it, and what happens when I don't name one. The kind changes only what is in this table; everything else applies to every kind.
 
 | | `first-kind` | `second-kind` |
 |---|---|---|
@@ -37,17 +41,28 @@ Only for a skill with variants; name the section after them. The kind changes on
 | An aspect that differs | How this kind does it | How the other kind does it |
 
 ## Step 1: Get the input
-What the input is and how to get all of it. What to do when a part is missing or can't be read: say so in the hand-over instead of guessing what it holds.
+What the input is and how to get all of it. If that takes more than a few lines (where the input is kept, the commands that read it), put it in `references/<topic>.md` and name the file here. What to do when a part is missing or can't be read: say so in the hand-over instead of guessing what it holds.
 
 ## Step 2: Make the result
-What to do, in order, with the exact commands where there are any. Say how to tell that it worked and what to do when it didn't. If the form of the result matters, show it filled in.
+Read these first:
+- `assets/<name>`: a template of the result, if its form matters. It is a reference, not a form.
+- `references/<topic>.md`: what the file holds, in a few words. Add "if ..." when only some results need it.
+
+Then say what to do, in order, with the exact commands where there are any. Name the parts of the result that are fixed, in their order. The rest is shaped to fit the input. Say how to tell that the step worked and what to do when it didn't.
 
 ## Step 3: Fit it to where it goes
-Only if that place has its own pitfalls. One bullet per pitfall: what goes wrong, why, and what to do instead.
+Only if that place has its own pitfalls. One bullet per pitfall: what goes wrong and what to do instead. The reasons and the examples go in a reference file, named here.
 
-## Step 4: Check and hand over
-1. Read the result as the person who will use it, and fix what would stop them. Then check each of these, and fix what fails:
-   - One line per rule above that can be checked by looking at the result.
-2. If there is a real check (a build, tests, a validator), name its command, run it, and fix what it reports until it passes. If it can't run, say why in the hand-over.
-3. Put the result where it goes. Ask before replacing a file I didn't ask the skill to change.
-4. Tell me where the result is, what is still unchecked and which choices you made.
+## Step 4: Save, check and hand over
+1. **Save.** Put the result where it goes, and say how it is named. Ask before replacing a file I didn't ask the skill to change.
+2. **Check.** Go through `references/checklist.md`: read the result as the person who will use it, then check each point on the list. If there is a real check (a build, tests, a validator), name its command and run it. Fix what fails, and save the result again.
+3. **Double-check.** A fix can break something else. So when everything is fixed:
+   - Read the saved result again from start to end, as it is and not as you remember making it.
+   - Go through the checklist again.
+
+   If this pass changes anything, make one more. Hand the result over only after a pass that finds nothing.
+4. **Hand over.** Reply with these, so I can redirect. Leave out a line that has nothing to say. None of it goes in the result.
+   - Where the result is.
+   - What is still unchecked: each [check] item, and each input that couldn't be read.
+   - What the checks found that you couldn't fix, and any check that couldn't run.
+   - The choices you made, in two or three lines.
