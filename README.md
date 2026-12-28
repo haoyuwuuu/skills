@@ -39,7 +39,7 @@ On a machine without a clone, install the repo as a plugin instead. Run these in
 /plugin install haoyuwuuu@skills
 ```
 
-As a plugin, a skill is invoked as `/haoyuwuuu:skill-name`. To update, run `/plugin marketplace update skills`, or turn on auto-update for this marketplace under `/plugin` → Marketplaces. Use one method per machine; with both, every skill appears twice.
+As a plugin, a skill is invoked as `/haoyuwuuu:skill-name`. Use one method per machine; with both, every skill appears twice.
 
 ### Codex
 
@@ -58,6 +58,40 @@ scripts/install.sh gemini
 Gemini CLI reads skills from the same `~/.agents/skills` folder. In a session that is already open, run `/skills reload`. Gemini asks for your consent before it activates a skill.
 
 `scripts/install.sh` with no arguments sets up all three. Add `--dry-run` to see what it would change, or `--uninstall` to remove its links.
+
+## Update
+
+How to get the latest skills depends on how they were installed.
+
+### Linked from a clone
+
+```sh
+cd skills
+git pull
+scripts/install.sh                # links skills added since the last run
+```
+
+The links point into the clone, so `git pull` alone updates every skill that is already linked. If a skill was renamed or removed, clear the old links first:
+
+```sh
+scripts/install.sh --uninstall
+scripts/install.sh
+```
+
+Then start a new session in Claude Code, or run `/skills reload` in an open Gemini CLI session. Codex notices the change without a restart.
+
+### Installed as a Claude Code plugin
+
+The plugin comes from GitHub, so it gets only what has been pushed there. Run these in a shell:
+
+```sh
+claude plugin marketplace update skills    # fetch the latest list of plugins
+claude plugin update haoyuwuuu@skills      # update the installed plugin
+```
+
+The first command alone does not update the plugin. Then run `/reload-plugins` in an open session, or start a new one.
+
+Inside Claude Code, `/plugin` → Marketplaces → `skills` → Update marketplace does both steps. Turn on auto-update in the same menu to get new versions without running anything.
 
 ## Add a skill
 
@@ -86,4 +120,4 @@ The rules a skill must follow are in [AGENTS.md](AGENTS.md). Claude Code, Codex 
 
 | Skill | What it does |
 |---|---|
-| [`write-blog`](skills/write-blog/SKILL.md) | Turns a chat or coding session into a research or tech post, with its sources linked in the text and the papers, blog posts and tech reports among them listed under References. Usage: `/write-blog tech ./_blogs focus="the cache bug"`. |
+| [`write-blog`](skills/write-blog/SKILL.md) | Turns a project's sessions (this chat and the earlier chats in the working folder) into a research or tech post, with its sources linked in the text and the papers, blog posts and tech reports among them listed under References. Usage: `/write-blog tech ./_blogs focus="the cache bug"`; the kind, `research` or `tech`, is required. |
