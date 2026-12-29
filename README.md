@@ -118,6 +118,7 @@ The rules a skill must follow are in [AGENTS.md](AGENTS.md). Claude Code, Codex 
 
 ## Current skills
 
-| Skill | What it does |
+| Skill | Description |
 |---|---|
-| [`write-blog`](skills/write-blog/SKILL.md) | Turns a project's sessions (this chat and the earlier chats in the working folder) into a research or tech post, with its sources linked in the text and the papers, blog posts and tech reports among them listed under References. Usage: `/write-blog tech ./_blogs focus="the cache bug"`; the kind, `research` or `tech`, is required. |
+| [`write-blog`](skills/write-blog/SKILL.md) | Turns this project's chats into a research or tech blog post, with its sources linked and listed. Usage: `/write-blog tech ./_blogs focus="the cache bug"`; the kind, `research` or `tech`, is required. |
+| [`read-article`](skills/read-article/SKILL.md) | Explains a paper or blog post from a PDF, a link or a DOI, with a page or section for every claim. Usage: `/read-article ~/papers/sealing.pdf "how does rule T-Seal in Fig. 4 work?"`; the focus in quotes is optional. |
