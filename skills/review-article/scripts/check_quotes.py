@@ -16,6 +16,12 @@ empty line. A quote with "..." in it is checked part by part. Before it
 compares, it ignores case, line breaks, hyphens at line ends, emphasis marks,
 link targets and the difference between straight and curly quotes.
 
+A part that is still not found is compared once more with the hyphens inside
+words taken out of both sides. pdftotext can drop the hyphen of a compound
+that is split over two lines: "English-" and "to-German" come out as
+"Englishto-German". A hyphen counts as inside a word only with a letter on
+each side, so a minus sign and a range of numbers still have to match.
+
 It prints each quote it couldn't find, with its line in the review, and says
 how many shorter quotes it didn't check. It exits with 0 if it found all that
 it checked, 1 if it missed any, and 2 if it couldn't read a file.
@@ -37,6 +43,8 @@ QUOTED = re.compile(r'["\u201c]((?:[^"\u201c\u201d\n]|\n(?![ \t]*\n))+)["\u201d]
 ELLIPSIS = re.compile(r"\[\s*(?:\.\.\.|\u2026)\s*\]|\.\.\.|\u2026")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HAS_QUOTE_MARK = re.compile(r'["\u201c\u201d]')
+# A hyphen with a letter on each side. "-5" and "3-4" don't match.
+HYPHEN_IN_WORD = re.compile(r"(?<=[^\W\d_])-(?=[^\W\d_])")
 
 
 def normalise(text):
@@ -57,6 +65,19 @@ def document_variants(raw):
         normalise(re.sub(r"-[ \t]*\n[ \t]*", "", raw)),   # "compi-\nler" -> "compiler"
         normalise(re.sub(r"-[ \t]*\n[ \t]*", "-", raw)),  # "type-\nsafe" -> "type-safe"
     ]
+
+
+def without_hyphens(text):
+    """Normalised text without the hyphens inside its words."""
+    return HYPHEN_IN_WORD.sub("", text)
+
+
+def is_in(part, texts, bare_texts):
+    """Whether a part of a quote is in a document, as written or without hyphens."""
+    if any(part in text for text in texts):
+        return True
+    bare = without_hyphens(part)
+    return any(bare in text for text in bare_texts)
 
 
 def prose_of(review):
@@ -98,6 +119,7 @@ def main():
         print(f"error: {error}", file=sys.stderr)
         return 2
 
+    bare_texts = [without_hyphens(text) for text in texts]
     checked, skipped, missing = 0, 0, []
     for match in QUOTED.finditer(prose):
         quote = match.group(1)
@@ -107,7 +129,7 @@ def main():
         checked += 1
         parts = [normalise(part).strip(" .,;:") for part in ELLIPSIS.split(quote)]
         parts = [part for part in parts if part]
-        if not all(any(part in text for text in texts) for part in parts):
+        if not all(is_in(part, texts, bare_texts) for part in parts):
             missing.append((line_of(prose, match.start()), " ".join(quote.split())))
 
     print(f"{checked - len(missing)} of {checked} quotes found; "

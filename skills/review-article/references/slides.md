@@ -14,16 +14,25 @@ The place of a point is the page of the PDF with the slide's title, as `referenc
   pdftoppm -scale-to 1200 -png deck.pdf <tmp>/slide
   ```
 
-- **List the pages.** This prints each page's number, its word count and its first line:
+- **List the pages.** This prints each page's number, its word count and its first line. It also marks a page that holds every line of the page before it, and more, as "adds to p. 6":
 
   ```sh
-  pdftotext deck.pdf - | awk -v RS='\f' -F'\n' '{print "p. " NR ": " gsub(/[^ \t\n]+/, "&") " words, first line: " $1}'
+  pdftotext deck.pdf - | awk -v RS='\f' -F'\n' '{
+    words = gsub(/[^ \t\n]+/, "&"); adds = before && words > before
+    for (line in last) if (!index("\n" $0 "\n", "\n" line "\n")) adds = 0
+    print "p. " NR ": " words " words" (adds ? ", adds to p. " NR - 1 : "") ", first line: " $1
+    split("", last); for (i = 1; i <= NF; i++) if ($i != "") last[$i] = 1; before = words
+  }'
   ```
 
-  - The first line is usually the slide's title. On a page with a figure it can be a label from the figure, so take the title from the image where the two differ.
+  - The first line is usually the slide's title. On a page with a figure it can be a label from the figure. Under a theme that prints a bar above each slide, such as Beamer's Warsaw, it is the bar's first entry on every page. Take the title from the image where the two differ.
   - The count takes in the footer and the bullet marks. Use it to compare slides, not as an exact number.
   - A page with no words but the footer is all picture.
-- **Find the slides that are shown in steps.** One slide shown in steps is several pages in the PDF, each adding to the page before it. In the list they have the same first line and a growing word count. Read the steps as one slide, and count them as one. Look at each step all the same, because a step can show something that a later one covers.
+- **Find the slides that are shown in steps.** One slide shown in steps is several pages in the PDF, each adding to the page before it. In the list, each step after the first is marked "adds to". The mark is a hint, so settle each one on the images, where the pages of one slide have the same title:
+  - It misses a step that replaces what the page before showed, and a step that adds to the middle of a line.
+  - It is wrong on the page after one that shows only the theme's bars, such as a full-page picture.
+
+  Read the steps as one slide, and count them as one. Look at each step all the same, because a step can show something that a later one covers.
 - **Find the backup slides:** the ones after the slide that ends the talk, such as "Thank you" or "Questions?". They take none of the talk's time, and they often hold the answer to a point.
 - **Read the speaker's notes,** if the PDF has them, on pages of their own or beside each slide. They are part of the document, and they say what the speaker plans to say.
 

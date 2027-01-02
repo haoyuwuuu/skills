@@ -23,11 +23,11 @@ For example: `/write-blog tech ~/site/_blogs focus="the JDK 23 change" tags="jvm
   Any other key sets the aspect it names; say in the hand-over how you read it.
 - The same can come in plain words, e.g. "write a tech blog about the cache bug and save it in ~/site/_blogs".
 
-Before you start, ask only for a required input that is missing:
-- the kind, if I didn't name it;
-- what the post is about, if there is nothing to write from: the sessions hold no work, files or links, and the request names no topic.
+**Required: the kind.** Check for it before you do anything else. If it is missing, stop and ask me for it. Do nothing else until I answer: don't pick it yourself, and don't start the work.
 
-Then do nothing else until I answer. For everything else, don't ask: make sensible choices and list them when you hand the post over.
+Ask in the same way for what the post is about, if there is nothing to write from: the sessions hold no work, files or links, and the request names no topic. If both are missing, ask for both in one message.
+
+For everything else, don't ask: make sensible choices and list them when you hand the post over.
 
 ## Rules
 These hold for every post, whatever the kind or the request. Read `references/rules.md` before Step 1: it gives each rule in full. In short:

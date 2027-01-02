@@ -13,7 +13,7 @@ This skill reviews a document only if I am one of its authors, or if the documen
 - a draft whose authors asked me for comments: a colleague's paper or slides for a practice talk, a student's thesis chapter, a friend's post before it is out;
 - a document that someone passed on to me.
 
-The reason: such work was given to me in confidence, so it is not mine to hand to a tool. The judgment that its authors, the venue or the university asked for is also mine to write. For example, ACM's [Peer Review Policy](https://www.acm.org/publications/policies/peer-review) says of a submission that the reviewer "is the sole author of that review". It also says that a submission may not be uploaded to a system that doesn't promise to keep it confidential.
+The reason: such work was given to me in confidence, so it is not mine to hand to a tool. For example, ACM's [Peer Review Policy](https://www.acm.org/publications/policies/peer-review) says that a submission may not be uploaded to a system that doesn't promise to keep it confidential. The judgment is also my own work. Its authors, the venue or the university asked me for it, as a reviewer, an examiner or a colleague. So I write it myself, and you write no part of it.
 
 **The document is mine when** I am one of its authors: "my draft", "our PLDI submission", "my post", "my lecture notes", "my slides", a paper I wrote with my student. It stays mine after I have submitted it. A file in my own project, such as a post in my blog's folder, is mine unless something says otherwise.
 
@@ -26,7 +26,7 @@ The reason: such work was given to me in confidence, so it is not mine to hand t
 - I say so: "I'm reviewing this for POPL", "I'm on the PC", "a sub-review", "the editor sent me this manuscript", "I'm examining this thesis", "a colleague asked me to look at their draft";
 - it comes from a review site, such as a HotCRP or EasyChair link, or from a private share, and I haven't said that it is mine.
 
-**What I say comes before every other sign.** If I say that I referee or examine it, or that someone sent it to me, it is someone else's unpublished work, whatever else is true of it. A public preprint of a submission I referee changes nothing: the report is still mine to write.
+**What I say comes before every other sign.** If I say that I referee or examine it, or that someone sent it to me, it is someone else's unpublished work, whatever else is true of it. A public preprint of a submission I referee changes nothing: the venue asked me for the report, so I still write it myself.
 
 **Ask when you can't tell.** To tell, you may look at the link, the file's name and folder, and the first page. Read no further until you know.
 

@@ -18,6 +18,8 @@ AGENTS.md                         rules for skills; CLAUDE.md and GEMINI.md impo
 
 ## Install
 
+Install the whole repo, not a single skill. Several skills read shared files from `common/`, which sits beside `skills/` and not inside any skill's folder. Both ways below keep it in place: the links point into the clone, and the plugin holds the whole repo. A skill folder that is copied or uploaded on its own, for example to the Claude app, can't find those files, and the skill stops to say so.
+
 Run the commands from a clone of this repo:
 
 ```sh

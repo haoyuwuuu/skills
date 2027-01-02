@@ -28,7 +28,7 @@ A document is valid when all three of these hold.
    - **A file:** it is what its name and my words say. If I call it "the POPL paper on sealing" and the file is a paper on something else, it is not the right one.
 
    Don't search to find out, and don't guess which document I meant.
-3. **It is complete.** You can see its title, its body up to the last section, and its bibliography or closing links.
+3. **It is complete.** You can see its title, its body up to the last section, and its bibliography or closing links, if it has any. Many posts and slide decks have neither, and that is not a fault.
    - **A PDF:** `pdfinfo paper.pdf` prints the page count. The last page ends the document. It doesn't break off in the middle of a section.
    - **A web page:** the text doesn't stop at "subscribe to continue" or "read more", and its length fits the document. If the document is split over several pages, you have every page.
    - **A LaTeX file:** every file that it pulls in with `\input` or `\include` is there.

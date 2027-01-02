@@ -18,7 +18,9 @@ For example: `/skill-name` followed by real values, as I would type it. Then say
 - `key=value`, after those: each overrides one default. Quote a value that has spaces. Give one sub-bullet per key, with an example. Leave this bullet out if no default needs a key.
 - The same can come in plain words, e.g. "a request I would type".
 
-Before you start, ask only for a required input that is missing. Then do nothing else until I answer. For everything else, don't ask: make sensible choices and list them when you hand the result over.
+**Required: `required`.** Name every required argument here. Check for each one before you do anything else. If any is missing, stop and ask me for it, with all the missing ones in one message. Do nothing else until I answer: don't guess it, and don't start the work.
+
+For everything else, don't ask: make sensible choices and list them when you hand the result over.
 
 ## Rules
 These hold for every result, whatever the kind or the request. Read `references/rules.md` before Step 1: it gives each rule in full. In short:

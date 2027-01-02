@@ -17,7 +17,9 @@ For example: `/read-article ~/papers/sealing.pdf "how does rule T-Seal in Fig. 4
 - `focus`, after the article: a section, figure, theorem or question to answer first. The rest of the answer is then shorter. Left out: explain the whole article.
 - The same can come in plain words, e.g. "what does this POPL paper add over the blame calculus?" or "break down this post for me" with a link.
 
-Ask only for an article that is missing or that fails the check in Step 1, and before you replace a file that exists. For everything else, don't ask: make sensible choices, and list them in the hand-over.
+**Required: the article.** Check for it before you do anything else. If it is missing, stop and ask me for it. Do nothing else until I answer: don't search for it, and don't start the work.
+
+Ask in the same way for an article that fails the check in Step 1. Ask too before you replace a file that exists. For everything else, don't ask: make sensible choices, and list them in the hand-over.
 
 ## Rules
 These hold for every answer, whatever the kind of article. Read `references/rules.md` before Step 1: it gives each rule in full. In short:

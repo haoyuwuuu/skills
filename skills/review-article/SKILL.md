@@ -1,6 +1,6 @@
 ---
 name: review-article
-description: "Write a critical review of a given document: a research paper, thesis, tech report, lecture notes, slide deck, blog post or web article, as a PDF, a Markdown or LaTeX file, a link or a DOI. Files after the first are references to check it against. The review has a summary, strengths, weaknesses, questions and a recommendation, held to the standard of its venue, degree, course or blog. It tests each claim against its support, gives the page, line or heading of every point, says what it did not check, and for my own document lists what to fix before publishing. Use when asked to review, referee, assess or critique a paper, thesis, blog post, lecture notes, slides or draft, to check one for errors and gaps, or to write a referee report or mock review. It never reviews someone else's unpublished work, such as a submission I referee or a draft sent to me for comments: it stops and says so. Do not use for explaining or summarizing a document, surveying a field, answering reviews, reviewing code, or proofreading."
+description: "Write a critical review of a given document: a research paper, thesis, tech report, lecture notes, slide deck, blog post or web article, as a PDF, a Markdown or LaTeX file, a link or a DOI. Files after the first are references to check it against. The review has a summary, strengths, weaknesses, questions and a recommendation, with a page or line for every point, and for my own document a list of what to fix before publishing. Use when asked to review, referee, assess or critique a paper, thesis, blog post, lecture notes, slides or draft, to check one for errors and gaps, or to write a referee report or mock review. It never reviews someone else's unpublished work, such as a submission I referee or a draft sent to me for comments: it stops and says so. Do not use for explaining or summarizing a document, surveying a field, answering reviews, reviewing code, or proofreading."
 ---
 
 # Review a document
@@ -29,7 +29,9 @@ For example: `/review-article ~/papers/sealing/main.pdf ~/papers/sealing/appendi
   - `length=`: the length limit in words, e.g. `length=600`.
 - The same can come in plain words, e.g. "give me a mock review of my draft before the ICFP deadline", "review the slides of my talk against the paper" or "check these lecture notes on SSA for errors".
 
-Before you start, ask only for what is missing: the document, a file that fails the check in Step 1, the PDF of slides that came in another form, or whose file it is when you can't tell (Step 1). Then do nothing else until I answer. Ask too before you replace a file that exists. For everything else, don't ask: make sensible choices and list them in the hand-over.
+**Required: the document.** Check for it before you do anything else. If it is missing, stop and ask me for it. Do nothing else until I answer: don't search for it, and don't start the work.
+
+Ask in the same way for a file that fails the check in Step 1, for the PDF of slides that came in another form, and for whose file it is when you can't tell (Step 1). Ask too before you replace a file that exists. For everything else, don't ask: make sensible choices and list them in the hand-over.
 
 ## Rules
 These hold for every review, whatever the kind or the request. Read `references/rules.md` before Step 1: it gives each rule in full. In short:

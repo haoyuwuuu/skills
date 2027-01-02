@@ -91,10 +91,10 @@ If you can't run a command, reread the cited places instead.
 - The recommendation is one value from the kind's row in `SKILL.md`, or from the scale the venue or the university names.
 - My own document has "What to fix before publishing" before References, or "What to fix before presenting" for slides, with the fix that matters most first. A public document has no such section.
 - Each work the review cites is linked where the text first names it. References is the last section. It lists every paper, blog post and tech report the review cites, each once, with no code and no docs. A review that cites none has no References section.
-- The length is within the kind's limit. This counts the words outside code blocks and tables, before the list of fixes and References:
+- The length is within the kind's limit. This counts the words outside code blocks and tables, before the list of fixes and References. It leaves out the `#`, `-` or `1.` that opens a heading or a list item:
 
   ```sh
-  awk '/^[ \t]*```/ {code = !code; next} /^## (What to fix|References)/ {exit} !code && !/^[ \t]*\|/' review.md | wc -w
+  awk '/^[ \t]*```/ {code = !code; next} /^## (What to fix|References)/ {exit} code || /^[ \t]*\|/ {next} {sub(/^[ \t]*(#+|[-*+]|[0-9]+\.)[ \t]+/, ""); print}' review.md | wc -w
   ```
 
   If the review is over the limit, cut the weakest points first, or say in the hand-over why it is longer.
