@@ -34,7 +34,7 @@ Then ask whether the answer says, in words I could repeat, what the problem is, 
 ## Rules
 
 - What you say about the article comes from the copy I gave, not from another one you found.
-- If I gave several articles, you had every one in full before you started, or I told you to go on without one.
+- Every article I gave passed the check in Step 1 before you started: it opened, it was the article I named, and it was complete. If one didn't, you asked me, and I uploaded a copy, told you to skip it or told you to use it as it is. Nothing in the answer comes from a skipped article.
 - For each related work you looked up, you opened it, or say that you read only its abstract. What you took from it is marked with your name.
 - If you loaded another skill, the answer still has the parts and marks of this one, and my file wasn't sent anywhere.
 - Every claim, quote, rule, figure and number from the article has its page or heading.
@@ -44,7 +44,7 @@ Then ask whether the answer says, in words I could repeat, what the problem is, 
 
 ## Shape
 
-- The opening line names and links what you read, with its length and any part left unread.
+- The opening line names and links what you read, with its length, any part left unread and any article I told you to skip.
 - If I gave a focus, its answer comes first.
 - The parts are in order. If I asked for only some, the opening line and References are still there. A part that doesn't apply has one line that says so.
 - Every paper, blog post and tech report the answer cites is linked where it is first named, if it has a link. Each is in References once, with no code and no docs there.

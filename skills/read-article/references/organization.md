@@ -20,6 +20,7 @@ Read: [Pointer compression in V8](https://v8.dev/blog/pointer-compression), the 
 
 - For a preprint, give the arXiv id and version (`arXiv:<id>v2`).
 - If a part stayed unread, name it in place of "all read". That covers an appendix you left out because nothing in the answer needs it, and a part that the copy I gave doesn't hold, such as an appendix published separately.
+- If I told you to skip an article, say so at the end of the line, with the name or link I gave: "Skipped, as you said: https://example.com/blog/heap-layout."
 - If the article is one part of a series, say so, and name the other parts.
 - Leave out the printed page when it is the same as the PDF page.
 - For an uploaded PDF with no link, give its file name.

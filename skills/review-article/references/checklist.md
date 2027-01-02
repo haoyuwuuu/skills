@@ -33,7 +33,7 @@ Go through this in Step 4, when the review is in its file, and once more for the
   This joins the lines of the page first, so a quote that runs over a line break still matches. If nothing matches, look at the page itself before you change the review. For a text file, `grep -nF "2.1× faster" post.md` prints the line it is on.
 - **Each "I couldn't find"** still holds. Search again with the commands under "Searching the text" in `common/references/get-text.md`, in the document and in each reference file that is part of it.
 - **Each statement about a reference file** is at the place in that file the review cites. Look it up the same way as a statement about the document.
-- **Each reference file** I gave is in the "What I checked" line, with how far you read it. None is missing because it wouldn't open: you asked me for it and waited. One that you left unopened, or that I told you to go on without, is in the hand-over.
+- **Each reference file** I gave is in the "What I checked" line, with how far you read it. None is missing because it failed the check in Step 1: you asked me, and I uploaded a copy or told you to skip it. One that you left unopened, or that I told you to skip, is in the hand-over.
 - **Each theorem, figure, table, section, heading and line number** exists, and is the one the review means.
 - **Each rule, formula and piece of code** the review quotes matches the page image or the source file, symbol by symbol.
 - **Each statement about a proof or about code** says how far the check went, and matches the "What I checked" line.

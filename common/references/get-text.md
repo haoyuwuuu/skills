@@ -22,23 +22,7 @@ Read the copy I gave, and take every place you cite from it. Don't look for anot
 
 ## If you can't open it
 
-The link may fail, ask for a login or show only the abstract. Then do this:
-
-1. **Tell me what happened,** and ask me to upload the file.
-2. **Wait for it.** Don't look for another copy, and don't start the work, not even from the abstract or from memory.
-3. **When I upload it, go on with my request** as I first gave it. I shouldn't have to ask again.
-
-For example:
-
-> I couldn't open https://doi.org/10.1145/115372.115320: the ACM page returned error 403. Please upload the PDF of "Efficiently computing static single assignment form and the control dependence graph" (Cytron et al., 1991).
-
-For a DOI, this prints the authors, year and title, even when the publisher blocks its page. It gives you the name to ask for, not something to work from:
-
-```sh
-curl -sL -H 'Accept: text/x-bibliography' https://doi.org/<DOI>
-```
-
-If it returns a "DOI Not Found" page, the DOI is wrong. Tell me, and don't guess which one I meant.
+The link may fail, ask for a login, show only the abstract or lead to another document. `common/references/check-documents.md`, in the same folder as this file, says how to tell and what to do then: stop, and ask me to upload a copy or to skip the document. Don't look for another copy, and don't start the work, not even from the abstract or from memory.
 
 ## Read all of it
 
@@ -56,8 +40,8 @@ You are done when you have seen the title, the whole body and the bibliography o
 If any other part is still unread, deal with it before you start the work:
 
 - If you have it, read it.
-- If the link holds it back, ask me to upload the file.
-- If the file I gave doesn't hold it, such as an appendix published separately, go on without it.
+- If it is missing from the document, because the link holds it back or the file breaks off or lacks pages, the document is not complete: stop and ask me, as `common/references/check-documents.md` says.
+- If it was published separately and I didn't give it, such as an appendix of its own, go on without it.
 
 Then say which parts you didn't read: an appendix you left out, or a part that the copy I gave doesn't hold. The skill says where.
 

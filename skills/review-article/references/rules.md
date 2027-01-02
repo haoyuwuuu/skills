@@ -73,7 +73,7 @@ I read the review against the document before I act on it: before I change my do
 
 - Read the whole body, from the title to the last section. Read the appendix wherever a claim rests on it. `common/references/get-text.md` says how.
 - Read every reference file in full too. The next rule says why.
-- **If a file won't open, stop and wait.** `common/references/get-text.md` says what to do for one file. Here it holds for the document and for each reference file. Get every file before you read any of them closely. Ask me for all the missing ones in one message, and write no part of the review until I have given them. A review without a file I gave would leave out the check I asked for, and I wouldn't see that until the end.
+- **Check every file first.** `common/references/check-documents.md` says how: each file opens, is the one I named, and is complete. Here it holds for the document and for each reference file. If one fails, stop, and ask me to upload a copy or to skip it. Write no part of the review until I have answered. A review without a file I gave would leave out the check I asked for, and I wouldn't see that until the end. The document itself can't be skipped: without it there is nothing to review.
 - Never review a document from its abstract, its introduction, a summary or your memory of it. The copy I gave may differ from every version you have seen.
 - Look at the figures, tables, rules and code themselves. Take a rule or a formula from the page image or the source file, not from text extracted from a PDF.
 - An abstract or a title often claims more than the body shows. Judge each claim at the place that supports it: the theorem, the table, the measurement, the code.
@@ -88,7 +88,7 @@ A reference file is a file, a link or a DOI that I give after the document. Only
 - **Give the place in both.** A point that rests on a reference file names the place in the document and the place in the file: (p. 4; `seal-calculus.pdf`, p. 12).
 - **Don't take it as right.** Where the document and a reference file disagree, say what each says, with both places. Which one is right is a separate question. Settle it, or mark the point [check]. Only a standard, such as the call, is right by definition.
 - **Never review it.** Write no assessment of a reference file: no strengths, no weaknesses and no recommendation. Its own weaknesses matter only where the document relies on them. If I want it reviewed, I give it as the document.
-- **Never skip one.** If one won't open, ask me for it and wait, as "Read before you judge" says. Go on without it only if I tell you to. Name each reference file in the "What I checked" line, with how far you read it. If you left one unopened because it isn't mine or public, went on without one because I said so, or found that one has nothing to do with the document, say so in the hand-over.
+- **Never skip one yourself.** If one fails the check, stop and ask me, as "Read before you judge" says. Go on without it only if I tell you to skip it. Name each reference file in the "What I checked" line, with how far you read it. If you left one unopened because it isn't mine or public, skipped one because I said so, or found that one has nothing to do with the document, say so in the hand-over.
 
 ## Give the place of every point
 

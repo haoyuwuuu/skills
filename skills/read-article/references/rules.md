@@ -20,25 +20,12 @@ Every claim, quote, rule, figure and number taken from the article gets its plac
 
 ## Read only the copy I gave
 
-If you can't open my link, or it shows only a part of the article, tell me what you could reach, and wait for me to upload the PDF. Never look for another copy yourself. It may be another version, with other text, results and page numbers, and I would then check your claims against the wrong one.
+Check every article before you read it closely, as `common/references/check-documents.md` says: it opens, it is the article I named, and it is complete. If one fails, stop, and ask me to upload a copy or to skip it. Never look for another copy yourself. It may be another version, with other text, results and page numbers, and I would then check your claims against the wrong one.
 
 - **Still my link:** the PDF of an arXiv link and its LaTeX source in the same version, the page that my link or DOI leads to and the PDF on that page, the next pages of an article split over several, and the same link opened in a browser tool.
 - **Another copy:** the arXiv version of a publisher's paper, a PDF on an author's page, a saved copy in a web archive, and anything a search finds.
-- **Several articles:** get all of them before you read any of them closely or write anything.
-  1. Open or download each one, and check that it is whole: you can see its title and its last section, and its length fits. For a PDF, check the page count.
-  2. If one or more won't open, or show only a part, tell me about all of them in one message: which article, what happened, and what to upload. Then wait.
-  3. Don't answer about the others first. The comparison needs every article, and a second request later costs me another round.
-  4. When I have given the missing ones, go on with my request as I first gave it. I shouldn't have to ask again.
-
-  For example:
-
-  > I have one of the three articles in full (`sealing.pdf`, 24 pages). I couldn't get the other two:
-  >
-  > - https://doi.org/10.1145/115372.115320: the ACM page returned error 403.
-  > - https://example.com/blog/heap-layout: the page stops after its first section, at "subscribe to continue".
-  >
-  > Please upload both as PDFs. I'll start when I have all three.
-
+- **Several articles:** check all of them first, and ask about every one that fails in one message. Don't answer about the others first. The comparison needs every article, and a second request later costs me another round.
+- **An article I told you to skip:** name it in the opening line, and use nothing from it. If my request needs it, such as a comparison with it, say which part of the request you couldn't do.
 - **An answer without the full text:** write one only if I then ask for it. Base it on what you have, and say so at the top.
 
 This rule is only for the article I ask about. For the work around it, see the next rule.

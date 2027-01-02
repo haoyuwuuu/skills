@@ -17,13 +17,13 @@ For example: `/read-article ~/papers/sealing.pdf "how does rule T-Seal in Fig. 4
 - `focus`, after the article: a section, figure, theorem or question to answer first. The rest of the answer is then shorter. Left out: explain the whole article.
 - The same can come in plain words, e.g. "what does this POPL paper add over the blame calculus?" or "break down this post for me" with a link.
 
-Ask only for an article that is missing or that you can't get in full (Step 1), and before you replace a file that exists. For everything else, don't ask: make sensible choices, and list them in the hand-over.
+Ask only for an article that is missing or that fails the check in Step 1, and before you replace a file that exists. For everything else, don't ask: make sensible choices, and list them in the hand-over.
 
 ## Rules
 These hold for every answer, whatever the kind of article. Read `references/rules.md` before Step 1: it gives each rule in full. In short:
 - **Give the place of every claim.** Each claim, quote, rule and number from the article gets its page, as (p. 7), or its heading if there are no pages.
 - **Read before you explain.** Never explain an article from its abstract, a summary or memory as if you had read it.
-- **Read only the copy I gave.** If its link won't open, tell me and wait for me to upload the PDF. Never look for another copy.
+- **Read only the copy I gave.** Check it first. If it won't open, is not the article I named or shows only a part, stop and ask me to upload a copy or to skip it. Never look for another copy.
 - **Search for related work where it helps, and list it.** Open a work before you say more about it than the article does, and list every paper, post or report you use in References.
 - **Load other skills that help.** Use any skill you have that helps you read or analyze this article, such as Claude Science for a research paper. The rules here still hold.
 - **Keep the article and yourself apart.** Mark everything you add yourself with your own name, "(Claude)", "(ChatGPT)" or "(Gemini)", so I know who said it and don't look for it in the article.
@@ -57,20 +57,22 @@ You pick the kind from the article; I don't name it. It changes only what is in 
 | Limits | What the authors say is missing, assumed or conjectured | The same, plus the version or date it holds for |
 | Work behind it | The classic papers its ideas come from | The sources it relies on |
 
-## Step 1: Get and read the whole article
-If another skill helps with this article, load it first. Then follow `common/references/get-text.md`. It says how to get the text from a PDF, a link or a DOI, which commands to use, and how to tell that you have all of it. "The document" there is the article here.
+## Step 1: Check, get and read the whole article
+If another skill helps with this article, load it first. Then follow two files, in this order. "The document" there is the article here.
+1. **Check every article I gave,** as `common/references/check-documents.md` says, before you read any of them closely or write anything. Each one must open, be the article I named, and be complete. If one is not, stop, and ask me to upload a copy or to skip it.
+2. **Read each one in full,** as `common/references/get-text.md` says. It says how to get the text from a PDF, a link or a DOI, which commands to use, and how to tell that you have read all of it.
 
-That file is not in this skill's folder. It is in my skills repo, two folders up: `../../common/references/get-text.md` from this folder. If your file tool finds nothing there, this folder is a link: run `realpath <this skill's folder>/../../common/references/get-text.md`, and read the path it prints. If the file is still missing, tell me before you go on.
+The two files are not in this skill's folder. They are in my skills repo, two folders up: `../../common/references/check-documents.md` and `../../common/references/get-text.md` from this folder. If your file tool finds nothing there, this folder is a link: run `realpath <this skill's folder>/../../common/references/check-documents.md`, and read the path it prints. The other file is in the same folder. If a file is still missing, tell me before you go on.
 
-Two of its points are easy to miss: look at the figures and tables themselves, and take rules and formulas from the page image or the LaTeX source, not from extracted text.
+Two points of the second file are easy to miss: look at the figures and tables themselves, and take rules and formulas from the page image or the LaTeX source, not from extracted text.
 
-That file leaves two things to this skill:
-- **Several articles:** get every one in full before you read any of them closely or write anything. If any won't open or shows only a part, ask me for all of those in one message, and wait. When I have given them, go on with my request.
-- **What you left unread** goes in the opening line (Step 2).
+The two files leave these to this skill:
+- **An article I told you to skip** is named in the opening line (Step 2). Nothing in the answer comes from it.
+- **What you left unread** goes in the opening line too.
 
 ## Step 2: Write the answer
 Read `references/organization.md` first: it says what goes in each part, for a paper and for a post. The answer has these, in this order:
-- **Opening line:** what you read, linked, with its length and any part left unread.
+- **Opening line:** what you read, linked, with its length, any part left unread and any article I told you to skip.
 - **The focus,** if I gave one: its answer, under a `###` heading that names it.
 - **The parts,** each under a `###` heading with its name:
   1. **Summary:** what the article does, in one short paragraph.
