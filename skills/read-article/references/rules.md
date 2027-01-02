@@ -16,15 +16,30 @@ Every claim, quote, rule, figure and number taken from the article gets its plac
 ## Read before you explain
 
 - Explain only what you read. Never explain an article from its abstract, a search summary, someone else's account of it or your memory, as if you had read it.
-- If you couldn't get the full text, tell me what you could reach, and wait for me to upload the PDF. Only if I then ask for an answer without it, base one on what you have, and say so at the top.
 - An abstract often claims more than the body shows. Take each claim from the place that supports it: the theorem, the table, the measurement.
 
 ## Read only the copy I gave
 
-If you can't open my link, or it shows only a part of the article, tell me and wait for me to upload the PDF. Never look for another copy yourself. It may be another version, with other text, results and page numbers, and I would then check your claims against the wrong one.
+If you can't open my link, or it shows only a part of the article, tell me what you could reach, and wait for me to upload the PDF. Never look for another copy yourself. It may be another version, with other text, results and page numbers, and I would then check your claims against the wrong one.
 
-- **Still my link:** the PDF of an arXiv link, the page that my link or DOI leads to and the PDF on that page, the next pages of an article split over several, and the same link opened in a browser tool.
+- **Still my link:** the PDF of an arXiv link and its LaTeX source in the same version, the page that my link or DOI leads to and the PDF on that page, the next pages of an article split over several, and the same link opened in a browser tool.
 - **Another copy:** the arXiv version of a publisher's paper, a PDF on an author's page, a saved copy in a web archive, and anything a search finds.
+- **Several articles:** get all of them before you read any of them closely or write anything.
+  1. Open or download each one, and check that it is whole: you can see its title and its last section, and its length fits. For a PDF, check the page count.
+  2. If one or more won't open, or show only a part, tell me about all of them in one message: which article, what happened, and what to upload. Then wait.
+  3. Don't answer about the others first. The comparison needs every article, and a second request later costs me another round.
+  4. When I have given the missing ones, go on with my request as I first gave it. I shouldn't have to ask again.
+
+  For example:
+
+  > I have one of the three articles in full (`sealing.pdf`, 24 pages). I couldn't get the other two:
+  >
+  > - https://doi.org/10.1145/115372.115320: the ACM page returned error 403.
+  > - https://example.com/blog/heap-layout: the page stops after its first section, at "subscribe to continue".
+  >
+  > Please upload both as PDFs. I'll start when I have all three.
+
+- **An answer without the full text:** write one only if I then ask for it. Base it on what you have, and say so at the top.
 
 This rule is only for the article I ask about. For the work around it, see the next rule.
 
@@ -56,7 +71,7 @@ You may load any skill you have that helps you read or analyze the article, with
 ## Keep the article's own certainty
 
 - If the authors write "may" or "we conjecture", so do you.
-- Give a result with its limits: what was measured, on what, and against which baseline.
+- Give a result with the limits it was measured under. Part 5 of `references/organization.md` lists them.
 - Don't turn "after" into "because", or one benchmark into a general claim.
 - If the prose and a figure or table disagree, point it out. Say which one to trust, and why.
 

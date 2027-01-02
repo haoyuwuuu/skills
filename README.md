@@ -9,6 +9,7 @@ A skill is a folder of instructions that teaches the model one of my workflows. 
 ```text
 skills/<name>/SKILL.md            one folder per skill
 template/                         starting point for a new skill (SKILL.md and references/)
+common/                           files that several skills use, named by their path here
 scripts/validate.py               checks the skills (CI runs it on every push)
 scripts/install.sh                links skills for Claude Code, Codex and Gemini CLI
 .claude-plugin/marketplace.json   Claude Code plugin marketplace

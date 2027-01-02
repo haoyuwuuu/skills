@@ -17,7 +17,7 @@ For example: `/read-article ~/papers/sealing.pdf "how does rule T-Seal in Fig. 4
 - `focus`, after the article: a section, figure, theorem or question to answer first. The rest of the answer is then shorter. Left out: explain the whole article.
 - The same can come in plain words, e.g. "what does this POPL paper add over the blame calculus?" or "break down this post for me" with a link.
 
-Before you start, ask only for an article that is missing. In Step 1, if you can't open the link or can't get the full text, tell me and wait for me to upload the PDF. Ask too before you replace a file that exists. For everything else, don't ask: make sensible choices, such as whether to treat the article as a paper or a post, and list them in the hand-over.
+Ask only for an article that is missing or that you can't get in full (Step 1), and before you replace a file that exists. For everything else, don't ask: make sensible choices, and list them in the hand-over.
 
 ## Rules
 These hold for every answer, whatever the kind of article. Read `references/rules.md` before Step 1: it gives each rule in full. In short:
@@ -42,7 +42,7 @@ These hold unless I say otherwise, in the focus or in plain words, e.g. "save it
 - Related work: the closest few works, from the article's own citations and, where it helps, a short search.
 - Length: each part as short as the article allows.
 - Wording: short sentences and plain words. Keep the article's technical terms, and explain each at first use.
-- Where: in the chat. If I ask for a file, save it as Markdown in the folder I name, or else in the current working folder. Ask before replacing a file that exists.
+- Where: in the chat. If I ask for a file, save it as Markdown in the folder I name, or else in the current working folder.
 
 ## Paper or post
 You pick the kind from the article; I don't name it. It changes only what is in this table. Everything else applies to both.
@@ -51,26 +51,30 @@ You pick the kind from the article; I don't name it. It changes only what is in 
 |---|---|---|
 | Use it when | It states a contribution and supports it with proofs, an evaluation or a study: a research paper, preprint, thesis or tech report | It explains, reports or argues something, usually without review: a blog post, web article or white paper |
 | The problem | What is missing today, why it is hard, and where earlier attempts stop | The question it answers or the situation it starts from |
-| How it works | The calculus, rules, algorithm, design or study method, and what the main theorems state | The mechanism or argument, with the code or commands it shows and the version they apply to |
+| How it works | The calculus, rules, algorithm, design or study method, and what the main theorems state | The mechanism or argument, with the code, commands or config it shows and the version they apply to |
 | What supports it | Proofs, measurements against a baseline, the artifact | The author's own measurement or code, a linked source, or only the author's word |
 | Compared with | The closest earlier systems, calculi or methods | The docs, posts or papers it builds on, or the usual way of doing it |
 | Limits | What the authors say is missing, assumed or conjectured | The same, plus the version or date it holds for |
 | Work behind it | The classic papers its ideas come from | The sources it relies on |
 
 ## Step 1: Get and read the whole article
-If another skill helps with this article, load it first. Then follow `references/get-text.md`. It says how to get the article from a PDF, a link or a DOI, which commands to use, and how to tell that you have all of it. In short:
-- **Get the full text from what I gave.** If you can't, tell me, and wait for me to upload the PDF. Don't look for another copy, and don't start the answer.
-- **Read the whole body,** to its last section, and the appendix where a proof, rule or setup detail matters.
-- **Look at the figures and tables themselves,** not only at the prose about them.
-- **Take rules and formulas from the page image or the LaTeX source,** not from extracted text. Extraction turns `A ≠ ⋆` into `A 6= ?` without a warning.
+If another skill helps with this article, load it first. Then follow `common/references/get-text.md`. It says how to get the text from a PDF, a link or a DOI, which commands to use, and how to tell that you have all of it. "The document" there is the article here.
+
+That file is not in this skill's folder. It is in my skills repo, two folders up: `../../common/references/get-text.md` from this folder. If your file tool finds nothing there, this folder is a link: run `realpath <this skill's folder>/../../common/references/get-text.md`, and read the path it prints. If the file is still missing, tell me before you go on.
+
+Two of its points are easy to miss: look at the figures and tables themselves, and take rules and formulas from the page image or the LaTeX source, not from extracted text.
+
+That file leaves two things to this skill:
+- **Several articles:** get every one in full before you read any of them closely or write anything. If any won't open or shows only a part, ask me for all of those in one message, and wait. When I have given them, go on with my request.
+- **What you left unread** goes in the opening line (Step 2).
 
 ## Step 2: Write the answer
-Read `references/parts.md` first: it says what goes in each part, for a paper and for a post. The answer has these, in this order:
+Read `references/organization.md` first: it says what goes in each part, for a paper and for a post. The answer has these, in this order:
 - **Opening line:** what you read, linked, with its length and any part left unread.
 - **The focus,** if I gave one: its answer, under a `###` heading that names it.
 - **The parts,** each under a `###` heading with its name:
   1. **Summary:** what the article does, in one short paragraph.
-  2. **The problem:** what is missing today, why it is hard, and where earlier attempts stop.
+  2. **The problem:** what the article sets out to fix or answer.
   3. **The idea:** the key insight, on the smallest concrete example.
   4. **How it works:** the mechanism, step by step.
   5. **Contributions and results:** what it claims, the main numbers, and what supports each claim.
@@ -79,7 +83,7 @@ Read `references/parts.md` first: it says what goes in each part, for a paper an
   8. **The work behind it:** what the article takes from which earlier work.
   9. **References:** the papers, blog posts and tech reports the answer cites, with the ones you found yourself, in one plain list.
 
-If I ask for only some parts, write those, and keep the opening line and References.
+If I ask for only some parts, write those, and keep the opening line and References: I need both to check the rest.
 
 **Several articles:** do Step 1 for each. Write the opening line and parts 1 to 8 for each, under a `##` heading with its title. Then add a short `## Comparison`: a table on the dimensions that matter, and a few lines on how the articles relate (one builds on another, they compete, they disagree). End with one `## References` for all of them.
 

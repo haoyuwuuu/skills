@@ -34,6 +34,7 @@ Then ask whether the answer says, in words I could repeat, what the problem is, 
 ## Rules
 
 - What you say about the article comes from the copy I gave, not from another one you found.
+- If I gave several articles, you had every one in full before you started, or I told you to go on without one.
 - For each related work you looked up, you opened it, or say that you read only its abstract. What you took from it is marked with your name.
 - If you loaded another skill, the answer still has the parts and marks of this one, and my file wasn't sent anywhere.
 - Every claim, quote, rule, figure and number from the article has its page or heading.

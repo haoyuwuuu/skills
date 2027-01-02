@@ -9,6 +9,11 @@ app and API, Codex and Gemini CLI.
     python3 scripts/validate.py                    # every skill + marketplace.json
     python3 scripts/validate.py skills/skill-name  # only these skill folders
 
+A file that several skills use is kept once in common/. A skill names it by
+its path in this repo (common/references/get-text.md), and its SKILL.md says
+once where that is from the skill folder (../../common/...). A skill that
+holds its own copy, or names a common file that doesn't exist, is an error.
+
 Exits 1 if any check fails with an error; warnings alone exit 0.
 Standard library only.
 """
@@ -23,6 +28,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO / "skills"
+COMMON_DIR = REPO / "common"
 MARKETPLACE = REPO / ".claude-plugin" / "marketplace.json"
 
 # The Claude app and API reject any other frontmatter key.
@@ -47,6 +53,7 @@ NON_STRING_RE = re.compile(
 )
 LINK_RE = re.compile(r"\[[^\]]*\]\(\s*([^)\s]+)[^)]*\)")
 CODE_PATH_RE = re.compile(r"`((?:references|scripts|assets)/[^`\s]+)`")
+COMMON_PATH_RE = re.compile(r"`((?:\.\./\.\./)?common/[^`\s]+)`")
 FENCE_RE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.MULTILINE | re.DOTALL)
 
 
@@ -200,22 +207,99 @@ def check_fields(data: dict, folder: str) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
+def inside(path: Path, root: Path) -> bool:
+    return path == root or root in path.parents
+
+
+def is_placeholder(target: str) -> bool:
+    return any(ch in target for ch in "{}<>*$")
+
+
 def check_links(body: str, skill_dir: Path) -> list[str]:
-    """Every relative link and `references/...`-style path must exist inside the skill folder."""
+    """Every relative link and `references/...`-style path must exist, inside the skill folder or in common/."""
     errors = []
     prose = FENCE_RE.sub("", body)
     root = skill_dir.resolve()
+    common = COMMON_DIR.resolve()
     for target in LINK_RE.findall(prose) + CODE_PATH_RE.findall(prose):
         if re.match(r"[a-z][a-z0-9+.-]*:", target, re.IGNORECASE) or target.startswith(("#", "/")):
             continue  # a URL, an anchor or an absolute path
-        if any(ch in target for ch in "{}<>*$"):
-            continue  # a placeholder, not a real path
+        if is_placeholder(target):
+            continue
         path = target.split("#", 1)[0]
         resolved = (skill_dir / path).resolve()
-        if root != resolved and root not in resolved.parents:
+        if not inside(resolved, root) and not inside(resolved, common):
             errors.append(f"'{target}' points outside the skill folder, so it won't ship with the skill")
         elif not resolved.exists():
             errors.append(f"SKILL.md refers to '{target}', which doesn't exist")
+    return errors
+
+
+def common_files(root: Path = COMMON_DIR) -> list[Path]:
+    """The files kept in common/, as paths from that folder (references/get-text.md)."""
+    if not root.is_dir():
+        return []
+    return sorted(
+        p.relative_to(root)
+        for p in root.rglob("*")
+        if p.is_file() and not any(part.startswith(".") for part in p.relative_to(root).parts)
+    )
+
+
+def check_common(skill_dir: Path) -> list[str]:
+    """A skill names a common file by its path in the repo, says once where that is, and holds no copy."""
+    errors = []
+    names = {rel.as_posix() for rel in common_files()}
+    for rel in common_files():
+        if (skill_dir / rel).exists() or (skill_dir / rel).is_symlink():
+            errors.append(
+                f"'{rel}' is also in common/, and a second copy goes out of date; "
+                f"remove it from the skill and name the common file, as `common/{rel}`"
+            )
+    named: set[str] = set()  # common files that some file of the skill names
+    located: set[str] = set()  # those that SKILL.md gives as ../../common/...
+    for path in sorted(skill_dir.rglob("*.md")):
+        try:
+            text = FENCE_RE.sub("", path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError):
+            continue
+        for target in sorted(set(COMMON_PATH_RE.findall(text))):
+            if is_placeholder(target):
+                continue
+            name = target.split("#", 1)[0].removeprefix("../../").removeprefix("common/")
+            if name not in names:
+                errors.append(f"{path.relative_to(skill_dir)} names '{target}', which is not in common/")
+                continue
+            named.add(name)
+            if target.startswith("../../") and path == skill_dir / "SKILL.md":
+                located.add(name)
+    for name in sorted(named - located):
+        errors.append(
+            f"SKILL.md never says where 'common/{name}' is; give its path from the skill folder once, "
+            f"as `../../common/{name}`"
+        )
+    return errors
+
+
+def check_common_dir() -> list[str]:
+    """A common file is read from every skill that names it, so it can name only files in common/."""
+    errors = []
+    names = {rel.as_posix() for rel in common_files()}
+    for rel in common_files():
+        try:
+            text = FENCE_RE.sub("", (COMMON_DIR / rel).read_text(encoding="utf-8"))
+        except UnicodeDecodeError:
+            continue  # not text, so it names no files
+        for target in sorted(set(CODE_PATH_RE.findall(text))):
+            if not is_placeholder(target):
+                errors.append(
+                    f"{rel} names '{target}', a path inside a skill; each skill has its own files, "
+                    f"so a common file can name only files in common/"
+                )
+        for target in sorted(set(COMMON_PATH_RE.findall(text))):
+            name = target.split("#", 1)[0].removeprefix("../../").removeprefix("common/")
+            if not is_placeholder(target) and name not in names:
+                errors.append(f"{rel} names '{target}', which is not in common/")
     return errors
 
 
@@ -259,6 +343,7 @@ def check_skill(skill_dir: Path) -> tuple[list[str], list[str]]:
     if words > MAX_WORDS:
         warnings.append(f"SKILL.md is {words} words; keep it under {MAX_WORDS} and move detail to references/")
     errors += check_links(body, skill_dir)
+    errors += check_common(skill_dir)
     return errors, warnings
 
 
@@ -355,6 +440,10 @@ def main(argv: list[str] | None = None) -> int:
         report(label_for(skill_dir), errors, warnings)
         error_count += len(errors)
         warning_count += len(warnings)
+    if not args.skills and common_files():
+        errors = check_common_dir()
+        report(label_for(COMMON_DIR), errors, [])
+        error_count += len(errors)
     if not args.skills and MARKETPLACE.exists():
         errors, warnings = check_marketplace(MARKETPLACE)
         report(label_for(MARKETPLACE), errors, warnings)
